@@ -18,7 +18,7 @@
 
   /* --- apoio --- */
   --cor-escuro:     #2A1116;  /* vinho escuro */
-  --cor-foto:       #241B1C;  /* fundo que recebe a fotografia */
+  --cor-foto:       #171312;  /* fundo que recebe a fotografia */
   --cor-nude:       #EFE0D9;  /* nude rosado */
   --cor-champagne:  #C6A473;  /* champagne discreto */
   --cor-texto-2:    #6A5C56;
@@ -275,20 +275,29 @@ html.js .reveal.is-visivel{ opacity:1; transform:none; }
   isolation:isolate;
 }
 
-.hero__retrato{ position:absolute; inset:0; z-index:-3; }
-.hero__retrato img{
-  width:100%; height:100%; object-fit:cover; object-position:64% 14%;
-  transform:scale(1.04);
-  animation:cena 1.6s var(--curva) forwards;
+.hero__retrato{ position:absolute; inset:0; z-index:-3; overflow:hidden; }
+
+/* fundo desfazido: evita emenda quando a foto não cobre a tela toda */
+.hero__fundo{
+  position:absolute; inset:-8%;
+  width:116%; height:116%;
+  object-fit:cover; object-position:62% 12%;
+  filter:blur(36px) brightness(.6) saturate(.85);
 }
-@keyframes cena{ to{ transform:scale(1); } }
+
+/* a foto inteira, sem corte e sem zoom de entrada */
+.hero__foto{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:contain; object-position:right center;
+}
 
 .hero__veu{
   position:absolute; inset:0; z-index:-2;
   background:
-    linear-gradient(180deg, rgba(24,14,16,.72) 0%, rgba(24,14,16,0) 32%),
-    linear-gradient(96deg, rgba(24,14,16,.94) 0%, rgba(24,14,16,.8) 38%, rgba(24,14,16,.25) 66%, rgba(24,14,16,.55) 100%),
-    linear-gradient(0deg, rgba(24,14,16,.85) 0%, rgba(24,14,16,0) 45%);
+    linear-gradient(180deg, rgba(20,13,14,.6) 0%, rgba(20,13,14,0) 24%),
+    linear-gradient(96deg, rgba(20,13,14,.93) 0%, rgba(20,13,14,.78) 34%, rgba(20,13,14,.16) 64%, rgba(20,13,14,0) 100%),
+    linear-gradient(0deg, rgba(20,13,14,.8) 0%, rgba(20,13,14,0) 42%);
 }
 
 /* efeito marcante: luz que acompanha o mouse */
@@ -358,7 +367,7 @@ html.js .reveal.is-visivel{ opacity:1; transform:none; }
 
 @media (min-width:900px){
   .hero{ justify-content:center; padding-block:8rem 5rem; }
-  .hero__retrato img{ object-position:60% 12%; }
+  .hero__fundo{ object-position:58% 10%; }
   .hero__conteudo{ margin-top:auto; }
   .hero__cidade{ margin-top:auto; }
 }
